@@ -1,9 +1,9 @@
 <template>
-  <div id="app">
+  <div id="app" class="d-flex flex-column min-vh-100">
     <Navbar />
-    <main>
-      <RouterView />
-    </main>
+    <main class="flex-fill py-4">
+  <router-view />
+</main>
     <Footer />
   </div>
 </template>
