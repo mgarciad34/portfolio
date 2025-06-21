@@ -1,7 +1,7 @@
 <template>
   <section id="skills" class="py-5 bg-light">
     <div class="container">
-      <h2 class="mb-4 text-center">Habilidades</h2>
+      <h2 class="mb-4">Habilidades</h2>
       <div class="row text-center justify-content-center">
         <div
           class="col-6 col-md-3 mb-4"

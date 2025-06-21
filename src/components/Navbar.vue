@@ -7,11 +7,9 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">Sobre mí</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Habilidades</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
+          <router-link to="/" class="nav-link">Inicio</router-link>
+          <router-link to="/proyectos" class="nav-link">Proyectos</router-link>
+          <router-link to="/contacto" class="nav-link">Contacto</router-link>
         </ul>
       </div>
     </div>

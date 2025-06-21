@@ -1,15 +1,15 @@
 <template>
-  <section id="projects" class="py-5">
+  <section class="py-5">
     <div class="container">
       <h2 class="mb-4">Proyectos</h2>
       <div class="row">
         <div class="col-md-4 mb-4" v-for="project in projects" :key="project.id">
-          <div class="card h-100">
-            <img :src="project.image" class="card-img-top" :alt="project.title">
+          <div class="card h-100 shadow-sm">
+            <img :src="project.image" class="card-img-top" :alt="project.title" />
             <div class="card-body">
               <h5 class="card-title">{{ project.title }}</h5>
               <p class="card-text">{{ project.description }}</p>
-              <a :href="project.link" class="btn btn-primary" target="_blank">Ver más</a>
+              <a :href="project.link" class="btn btn-outline-primary" target="_blank">Ver más</a>
             </div>
           </div>
         </div>
