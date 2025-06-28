@@ -3,9 +3,10 @@
     <div class="container">
       <h2 class="mb-4">Sobre mí</h2>
       <p>
-        Soy un desarrollador web apasionado por crear interfaces modernas y funcionales.
-        Me especializo en Vue 3, JavaScript y Bootstrap. Me encanta aprender cosas nuevas
-        y trabajar en proyectos desafiantes.
+        Soy un desarrollador full-stack versátil y entusiasta, con experiencia en diversas tecnologías y una gran pasión por crear aplicaciones modernas, funcionales y bien estructuradas. Me adapto fácilmente a distintos entornos y lenguajes, lo que me permite aportar valor en cualquier parte del stack.
+      </p>
+      
+      <p>Actualmente, busco involucrarme en proyectos que me permitan seguir creciendo profesionalmente, enfrentar nuevos desafíos y aprender continuamente. Disfruto trabajando tanto de forma remota como colaborando en equipo, y me considero una persona flexible, comprometida y orientada a soluciones.
       </p>
     </div>
   </section>
