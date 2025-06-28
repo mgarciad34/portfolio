@@ -61,7 +61,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
           </div>
           <div class="modal-body">
-            Gracias por tu mensaje, {{ form.name }}. Me pondre en contacto contigo en el menor tiempo posible
+            ¡Gracias por tu mensaje, {{ form.name }}!
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-primary" @click="closeAndRedirect">Aceptar</button>
