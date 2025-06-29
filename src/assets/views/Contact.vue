@@ -1,48 +1,60 @@
 <template>
-  <section id="contact" class="py-5">
+  <section id="contact" class="py-5" style="padding-top: 120px; background-color: white;">
     <div class="container">
-      <h2 class="mb-4">Contacto</h2>
+      <div class="row min-vh-100 align-items-center justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+          <div class="card border-0 shadow rounded-4 p-4 mb-5">
+            <h2 class="text-center text-dark mb-4 fw-bold">Contáctame</h2>
+            <p class="text-center text-muted mb-4">
+              ¿Tienes un proyecto o una idea? Estoy listo para escucharte.
+            </p>
 
-      <!-- Formulario -->
-      <form @submit.prevent="sendMessage">
-        <div class="mb-3">
-          <label class="form-label" for="name">Nombre</label>
-          <input
-            v-model="form.name"
-            type="text"
-            name="name"
-            id="name"
-            class="form-control"
-            required
-          />
+            <form @submit.prevent="sendMessage">
+              <div class="mb-3">
+                <label for="name" class="form-label">Nombre</label>
+                <input
+                  v-model="form.name"
+                  type="text"
+                  id="name"
+                  class="form-control rounded-3"
+                  placeholder="Tu nombre"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input
+                  v-model="form.email"
+                  type="email"
+                  id="email"
+                  class="form-control rounded-3"
+                  placeholder="tucorreo@ejemplo.com"
+                  required
+                />
+              </div>
+
+              <div class="mb-4">
+                <label for="message" class="form-label">Mensaje</label>
+                <textarea
+                  v-model="form.message"
+                  id="message"
+                  class="form-control rounded-3"
+                  rows="5"
+                  placeholder="Escribe tu mensaje aquí..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="d-grid">
+                <button class="btn btn-dark rounded-pill btn-lg" type="submit">
+                  Enviar mensaje
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="email">Correo electrónico</label>
-          <input
-            v-model="form.email"
-            type="email"
-            name="email"
-            id="email"
-            class="form-control"
-            required
-          />
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="message">Mensaje</label>
-          <textarea
-            v-model="form.message"
-            name="message"
-            id="message"
-            class="form-control"
-            rows="4"
-            required
-          ></textarea>
-        </div>
-
-        <button class="btn btn-primary" type="submit">Enviar</button>
-      </form>
+      </div>
     </div>
 
     <!-- MODAL -->
@@ -55,16 +67,25 @@
       ref="modalElement"
     >
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="successModalLabel">Mensaje enviado</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <div class="modal-content rounded-4">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="successModalLabel">
+              <i class="bi bi-check-circle-fill me-2"></i> Mensaje enviado
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
           </div>
           <div class="modal-body">
-            ¡Gracias por tu mensaje, {{ form.name }}!
+            ¡Gracias por tu mensaje, {{ form.name }}! Te responderé pronto.
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-primary" @click="closeAndRedirect">Aceptar</button>
+            <button type="button" class="btn btn-dark rounded-pill" @click="closeAndRedirect">
+              Aceptar
+            </button>
           </div>
         </div>
       </div>
@@ -90,15 +111,11 @@ onMounted(() => {
 })
 
 function showModal() {
-  if (modalInstance) {
-    modalInstance.show()
-  }
+  modalInstance?.show()
 }
 
 function closeAndRedirect() {
-  if (modalInstance) {
-    modalInstance.hide()
-  }
+  modalInstance?.hide()
   window.location.href = '/'
 }
 
