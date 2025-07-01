@@ -43,6 +43,8 @@
 
 <script setup>
 import IMGAPI from '@/assets/logos/proyectos/IMGAPI.svg'
+import IMGTINDER from '@/assets/logos/proyectos/tinder.svg'
+import IMGJOYA from '@/assets/logos/proyectos/jewel.svg'
 
 const projects = [
   {
@@ -64,19 +66,27 @@ const projects = [
   },
   {
     id: 2,
-    title: 'App de Tareas',
-    description: 'Gestor de tareas con Vue y Firebase.',
+    title: 'SwipeSpark',
+    description: 'Cliente basado en la aplicación TINDER.',
     type: 'url',
-    image: IMGAPI,
-    link: 'https://github.com/usuario/todo-app',
+    image: IMGTINDER,
+    link: 'https://github.com/mgarciad34/SwipeSpark',
   },
-  {
+   {
     id: 3,
     title: 'API REST SwipeSpark',
     description: 'API REST basado en la aplicación TINDER.',
     type: 'url',
     image: IMGAPI,
-    link: 'https://github.com/usuario/todo-app',
+    link: 'https://github.com/mgarciad34/API_TINDER',
+  },
+  {
+    id: 4,
+    title: 'Proyecto Joyeria',
+    description: 'Cliente basado en la aplicación TINDER.',
+    type: 'url',
+    image: IMGJOYA,
+    link: 'https://github.com/mgarciad34/Proyecto_Joyeria',
   },
 ]
 </script>
