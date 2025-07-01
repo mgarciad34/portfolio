@@ -42,7 +42,7 @@
 </template>
 
 <script setup>
-import IMGAPI from '@/assets/logos/proyectos/IMGAPI.svg'
+import IMGAPI from '@/assets/logos/proyectos/imgAPI.svg'
 import IMGTINDER from '@/assets/logos/proyectos/tinder.svg'
 import IMGJOYA from '@/assets/logos/proyectos/jewel.svg'
 
