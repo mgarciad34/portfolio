@@ -42,7 +42,7 @@
 </template>
 
 <script setup>
-import IMGAPI from '@/assets/logos/proyectos/imgAPI.svg'
+import imgAPI from '@/assets/logos/proyectos/imgAPI.svg'
 import IMGTINDER from '@/assets/logos/proyectos/tinder.svg'
 import IMGJOYA from '@/assets/logos/proyectos/jewel.svg'
 
@@ -77,7 +77,7 @@ const projects = [
     title: 'API REST SwipeSpark',
     description: 'API REST basado en la aplicación TINDER.',
     type: 'url',
-    image: IMGAPI,
+    image: imgAPI,
     link: 'https://github.com/mgarciad34/API_TINDER',
   },
   {
