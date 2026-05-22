@@ -2,14 +2,12 @@
   <footer aria-label="Pie de página">
     <div class="footer-inner">
 
-      <!-- Separador decorativo -->
       <div class="footer-divider" aria-hidden="true">
         <span class="divider-dot"></span>
       </div>
 
       <div class="footer-grid">
 
-        <!-- Brand -->
         <div class="footer-brand">
           <span class="brand-first">Manuel</span>
           <span class="brand-last">García</span>
@@ -17,7 +15,6 @@
           <p class="brand-tagline">Desarrollador Full Stack · Apasionado por el detalle</p>
         </div>
 
-        <!-- Nav rápida -->
         <nav class="footer-nav" aria-label="Navegación del footer">
           <span class="footer-nav-label">Explorar</span>
           <ul>
@@ -27,7 +24,6 @@
           </ul>
         </nav>
 
-        <!-- Redes -->
         <div class="footer-social">
           <span class="footer-nav-label">Conecta</span>
           <div class="social-links">
@@ -64,27 +60,15 @@
 </template>
 
 <style scoped>
-/* ── Variables ── */
 footer {
   --bg: #080a10;
   --bg-surface: #10131c;
-  --accent: #5b8af5;
-  --accent-glow: rgba(91, 138, 245, 0.3);
-  --text: #e8eaf0;
-  --text-muted: rgba(232, 234, 240, 0.4);
-  --text-body: rgba(232, 234, 240, 0.65);
-  --border: rgba(255, 255, 255, 0.06);
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-}
-
-footer {
+  --text-body-footer: rgba(232, 234, 240, 0.65);
   background: var(--bg);
   position: relative;
   overflow: hidden;
 }
 
-/* Blob de fondo */
 footer::before {
   content: '';
   position: absolute;
@@ -96,16 +80,14 @@ footer::before {
   pointer-events: none;
 }
 
-/* ── Inner ── */
 .footer-inner {
-  max-width: 1100px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 2rem 2.5rem;
   position: relative;
   z-index: 1;
 }
 
-/* ── Separador ── */
 .footer-divider {
   display: flex;
   align-items: center;
@@ -130,7 +112,6 @@ footer::before {
   flex-shrink: 0;
 }
 
-/* ── Grid ── */
 .footer-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr;
@@ -138,7 +119,6 @@ footer::before {
   margin-bottom: 3rem;
 }
 
-/* ── Brand ── */
 .footer-brand {
   display: flex;
   flex-wrap: wrap;
@@ -182,7 +162,6 @@ footer::before {
   line-height: 1.5;
 }
 
-/* ── Nav label ── */
 .footer-nav-label {
   display: block;
   font-family: var(--font-body);
@@ -194,7 +173,6 @@ footer::before {
   margin-bottom: 1rem;
 }
 
-/* ── Nav links ── */
 .footer-nav ul {
   list-style: none;
   margin: 0;
@@ -207,7 +185,7 @@ footer::before {
 .footer-nav a {
   font-family: var(--font-body);
   font-size: 0.875rem;
-  color: var(--text-body);
+  color: var(--text-body-footer);
   text-decoration: none;
   transition: color 0.2s ease, padding-left 0.2s ease;
   display: inline-block;
@@ -218,7 +196,6 @@ footer::before {
   padding-left: 4px;
 }
 
-/* ── Social ── */
 .social-links {
   display: flex;
   flex-direction: column;
@@ -231,7 +208,7 @@ footer::before {
   gap: 10px;
   font-family: var(--font-body);
   font-size: 0.875rem;
-  color: var(--text-body);
+  color: var(--text-body-footer);
   text-decoration: none;
   transition: color 0.2s ease, gap 0.2s ease;
 }
@@ -241,26 +218,6 @@ footer::before {
   gap: 14px;
 }
 
-/* ── Bottom bar ── */
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--border);
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.copyright,
-.made-with {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin: 0;
-}
-
-/* ── Responsive ── */
 @media (max-width: 768px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -269,12 +226,6 @@ footer::before {
 
   .footer-brand {
     grid-column: 1 / -1;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.4rem;
   }
 }
 

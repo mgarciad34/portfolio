@@ -4,7 +4,6 @@
 
       <div class="contact-grid">
 
-        <!-- Columna izquierda — info -->
         <div class="contact-info">
           <span class="section-label">Contacto</span>
           <h2 id="contact-title">
@@ -54,7 +53,6 @@
           </div>
         </div>
 
-        <!-- Columna derecha — formulario -->
         <div class="contact-form-wrapper">
           <form @submit.prevent="sendMessage" novalidate class="contact-form">
 
@@ -118,7 +116,6 @@
       </div>
     </div>
 
-    <!-- Toast de éxito -->
     <transition name="toast-slide">
       <div v-if="showToast" class="success-toast" role="status" aria-live="polite">
         <div class="toast-icon" aria-hidden="true">
@@ -139,6 +136,8 @@
 <script setup>
 import { reactive, ref } from 'vue'
 
+const FORMSPREE_URL = 'https://formspree.io/f/mwpbazky'
+
 const form = reactive({ name: '', email: '', message: '' })
 const errors = reactive({ name: '', email: '', message: '' })
 const sending = ref(false)
@@ -146,10 +145,10 @@ const showToast = ref(false)
 const sentName = ref('')
 
 function validate() {
-  let valid = true
   errors.name = ''
   errors.email = ''
   errors.message = ''
+  let valid = true
 
   if (!form.name.trim()) {
     errors.name = 'El nombre es obligatorio.'
@@ -179,7 +178,7 @@ async function sendMessage() {
     formData.append('email', form.email)
     formData.append('message', form.message)
 
-    const response = await fetch('https://formspree.io/f/mwpbazky', {
+    const response = await fetch(FORMSPREE_URL, {
       method: 'POST',
       body: formData,
       headers: { Accept: 'application/json' },
@@ -205,27 +204,14 @@ async function sendMessage() {
 </script>
 
 <style scoped>
-/* ── Variables ── */
 section {
   --bg: #0d1017;
   --bg-surface: #10131c;
   --bg-input: #0a0c12;
-  --accent: #5b8af5;
-  --accent-glow: rgba(91, 138, 245, 0.25);
-  --text: #e8eaf0;
-  --text-muted: rgba(232, 234, 240, 0.45);
-  --text-body: rgba(232, 234, 240, 0.68);
-  --border: rgba(255, 255, 255, 0.07);
   --border-focus: rgba(91, 138, 245, 0.5);
   --error: #f07070;
-  --green: #5ec995;
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-}
-
-section {
   background: var(--bg);
-  scroll-margin-top: 68px;
+  scroll-margin-top: var(--nav-height);
   padding: 7rem 0;
   position: relative;
   overflow: hidden;
@@ -251,16 +237,14 @@ section::after {
   pointer-events: none;
 }
 
-/* ── Container ── */
 .contact-container {
-  max-width: 1100px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 2rem;
   position: relative;
   z-index: 1;
 }
 
-/* ── Grid ── */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -268,7 +252,6 @@ section::after {
   align-items: start;
 }
 
-/* ── Info ── */
 .section-label {
   display: inline-block;
   font-family: var(--font-body);
@@ -356,7 +339,6 @@ section::after {
   color: var(--accent);
 }
 
-/* ── Formulario ── */
 .contact-form-wrapper {
   background: var(--bg-surface);
   border: 1px solid var(--border);
@@ -427,7 +409,6 @@ section::after {
   color: var(--error);
 }
 
-/* ── Botón enviar ── */
 .submit-btn {
   display: flex;
   align-items: center;
@@ -447,7 +428,7 @@ section::after {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #7aa3f7;
+  background: var(--accent-hover);
   box-shadow: 0 0 28px var(--accent-glow);
   transform: translateY(-1px);
 }
@@ -476,7 +457,6 @@ section::after {
   to { transform: rotate(360deg); }
 }
 
-/* ── Toast ── */
 .success-toast {
   position: fixed;
   bottom: 2rem;
@@ -530,7 +510,6 @@ section::after {
   transform: translateY(12px);
 }
 
-/* ── Responsive ── */
 @media (max-width: 768px) {
   .contact-grid {
     grid-template-columns: 1fr;

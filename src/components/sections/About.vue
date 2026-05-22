@@ -4,7 +4,6 @@
 
       <div class="about-grid">
 
-        <!-- Columna foto -->
         <div class="photo-col">
           <div class="photo-wrapper">
             <div class="photo-ring" aria-hidden="true"></div>
@@ -21,7 +20,6 @@
           </div>
         </div>
 
-        <!-- Columna texto -->
         <div class="text-col">
           <span class="section-label">Sobre mí</span>
 
@@ -37,7 +35,6 @@
             En cada proyecto busco soluciones elegantes, escalables y bien estructuradas. Mi enfoque está en la calidad del código, la experiencia de usuario y la mejora continua.
           </p>
 
-          <!-- Stats -->
           <div class="stats-row" aria-label="Estadísticas de experiencia">
             <div class="stat">
               <span class="stat-num">+15</span>
@@ -56,15 +53,13 @@
           </div>
 
           <div class="about-actions">
-            <a href="#skills" class="btn-primary-custom">
+            <a href="#skills" class="btn-primary">
               Ver habilidades
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="#contacto" class="btn-ghost-custom">
-              Contáctame
-            </a>
+            <a href="#contacto" class="btn-ghost">Contáctame</a>
           </div>
         </div>
 
@@ -73,32 +68,15 @@
   </section>
 </template>
 
-<script>
-export default {
-  name: 'AboutSection'
-}
+<script setup>
 </script>
 
 <style scoped>
-/* ── Variables ── */
 section {
   --bg: #0d1017;
   --bg-surface: #10131c;
-  --accent: #5b8af5;
-  --accent-glow: rgba(91, 138, 245, 0.25);
-  --text: #e8eaf0;
-  --text-muted: rgba(232, 234, 240, 0.5);
-  --text-body: rgba(232, 234, 240, 0.72);
-  --border: rgba(255, 255, 255, 0.07);
-  --green: #5ec995;
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-}
-
-/* ── Section ── */
-section {
   background: var(--bg);
-  scroll-margin-top: 68px;
+  scroll-margin-top: var(--nav-height);
   padding: 7rem 0;
   position: relative;
   overflow: hidden;
@@ -113,7 +91,6 @@ section::before {
   pointer-events: none;
 }
 
-/* Blob de luz de fondo */
 section::after {
   content: '';
   position: absolute;
@@ -125,16 +102,14 @@ section::after {
   pointer-events: none;
 }
 
-/* ── Container ── */
 .about-container {
-  max-width: 1100px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 2rem;
   position: relative;
   z-index: 1;
 }
 
-/* ── Grid ── */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -142,7 +117,6 @@ section::after {
   align-items: center;
 }
 
-/* ── Foto ── */
 .photo-col {
   display: flex;
   justify-content: center;
@@ -228,7 +202,6 @@ section::after {
   50% { opacity: 0.4; }
 }
 
-/* ── Texto ── */
 .section-label {
   display: inline-block;
   font-family: var(--font-body);
@@ -270,7 +243,6 @@ section::after {
   margin: 0 0 2rem;
 }
 
-/* ── Stats ── */
 .stats-row {
   display: flex;
   align-items: center;
@@ -312,7 +284,6 @@ section::after {
   flex-shrink: 0;
 }
 
-/* ── Botones ── */
 .about-actions {
   display: flex;
   gap: 1rem;
@@ -320,7 +291,7 @@ section::after {
   flex-wrap: wrap;
 }
 
-.btn-primary-custom {
+.btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -335,14 +306,14 @@ section::after {
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.btn-primary-custom:hover {
-  background: #7aa3f7;
+.btn-primary:hover {
+  background: var(--accent-hover);
   box-shadow: 0 0 24px var(--accent-glow);
   transform: translateY(-1px);
   color: #fff;
 }
 
-.btn-ghost-custom {
+.btn-ghost {
   display: inline-flex;
   align-items: center;
   padding: 0.65rem 1.4rem;
@@ -356,12 +327,11 @@ section::after {
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-ghost-custom:hover {
+.btn-ghost:hover {
   border-color: rgba(255,255,255,0.2);
   color: var(--text);
 }
 
-/* ── Responsive ── */
 @media (max-width: 768px) {
   .about-grid {
     grid-template-columns: 1fr;
